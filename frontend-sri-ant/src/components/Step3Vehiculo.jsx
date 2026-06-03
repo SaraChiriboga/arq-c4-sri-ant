@@ -12,8 +12,7 @@ export default function Step3Vehiculo({ onNext, updateData }) {
       return response.data;
     },
     onSuccess: (data, variables) => {
-      // Corrección: Buscamos descripcionMarca en lugar de marca
-      if (!data || !data.descripcionMarca) {
+      if (!data || !data.descripcionMarca) {   // ← Jackson serializa con @JsonProperty("descripcionMarca")
         setError('placa', { type: 'manual', message: 'Vehículo no encontrado en el SRI' });
         return;
       }

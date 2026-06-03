@@ -23,7 +23,7 @@ public class VehiculoController {
     @GetMapping("/{placa}")
     public SriVehiculoDTO getInformacionVehiculo(@PathVariable String placa) {
 
-        String cacheKey = "vehiculo:placa:" + placa;
+        String cacheKey = "vehiculo:placa:v2:" + placa;  // ← agrega ":v2:" para forzar cache miss
         Duration ttl = Duration.ofDays(7); // Caché prolongado
 
         return cacheService.obtenerConCache(
